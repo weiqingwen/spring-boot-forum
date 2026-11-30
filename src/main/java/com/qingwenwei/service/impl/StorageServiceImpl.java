@@ -42,6 +42,11 @@ public class StorageServiceImpl implements StorageService {
 				throw new StorageException(
 						"Cannot store file with relative path outside current directory " + filename);
 			}
+			String lowerName = filename.toLowerCase();
+			if (!(lowerName.endsWith(".png") || lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg")
+					|| lowerName.endsWith(".gif"))) {
+				throw new StorageException("Unsupported avatar file type " + filename);
+			}
 			Path dir = Paths.get(this.staticResourceLocation + "/" + username);
 			if (Files.notExists(dir)) {
 				Files.createDirectory(dir);
